@@ -56,7 +56,7 @@ Làm một mình nên phụ trách cả hai phần:
   - Lý do loại chính: `sql_error` 37, `wrong_result` 26, `no_sql` 17.
   - Tạo được 30 cặp DPO.
   - Lần đo đầu, gpt-oss đạt 30/30 PASS, nên đã thêm template L4 và thêm model yếu.
-- **AI coding assistant:** có dùng Claude Code để dựng code và chạy thử (đã ghi trong README). `<ghi phần bạn tự làm hoặc kiểm tra>`
+- **AI coding assistant:** có dùng Claude Code để dựng code và chạy thử (đã ghi trong README).Tôi tự kiểm tra kết quả và kiểm thử lại bằng các câu SQL.
 
 ### Bằng chứng
 
