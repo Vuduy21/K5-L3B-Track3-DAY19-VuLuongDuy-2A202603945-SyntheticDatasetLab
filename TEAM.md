@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): VuLuongDuy
+- Lớp: L3B
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): thư mục [`lab19_sql/`](lab19_sql/) trong repo này, bắt đầu từ [`lab19_sql/README.md`](lab19_sql/README.md)
+- Task nhóm chọn: Text-to-SQL tiếng Việt trên SQLite (DB quản lý sinh viên), verifier so kết quả trên 3 DB
 
 ## Thành viên
 
@@ -23,7 +23,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
+|   1 | Vũ Lương Duy | `<MSSV>` | Environment, Verifier, Dataset và README |
 |   2 |           |      |     |
 |   3 |           |      |     |
 
@@ -31,16 +31,37 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
 
-## HoVaTen-MSSV
+## VuLuongDuy-<MSSV>
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Làm một mình nên phụ trách cả hai phần:
+- **Phần 1 (environment, verifier):** `lab19_sql/db.py`, `env.py`, `verifier.py`, `redteam.py`.
+- **Phần 2 (sinh, chấm, lọc):** `generate.py`, `stats.py`, thư mục `data/`, `README.md`.
 
 ### Đóng góp cụ thể
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+- **Task:** Text-to-SQL tiếng Việt trên SQLite (sinh viên, môn học, điểm), 16 template chia 4 mức khó.
+- **Verifier:**
+  - Chỉ chấp nhận một câu `SELECT` hoặc `WITH`.
+  - Chạy read-only, có authorizer, timeout 2 giây.
+  - So kết quả (multiset, hoặc theo thứ tự khi câu hỏi yêu cầu sắp xếp) với SQL tham chiếu trên 3 DB khác dữ liệu.
+- **Thử lừa verifier:** 16 ca.
+  - Hard-code kết quả và `SELECT 1; DELETE…; SELECT` lừa được verifier naive. Đã vá bằng cách chặn nhiều câu lệnh, bật read-only và chạy trên DB thứ hai.
+  - Fingerprint DB bằng `CASE WHEN COUNT(diem)=…` lừa được cả bản 2 DB. Đã vá bằng DB ẩn thứ ba.
+  - Fingerprint khi biết cả DB ẩn vẫn lách được. Đây là lỗ còn mở, đã ghi trong README.
+- **Dataset:**
+  - Sinh 192 lượt: gpt-oss-20b 96 lượt, allam-2-7b 96 lượt.
+  - 105 lượt PASS, giữ 75 lượt sau khi bỏ trùng, loại 87 lượt.
+  - Lý do loại chính: `sql_error` 37, `wrong_result` 26, `no_sql` 17.
+  - Tạo được 30 cặp DPO.
+  - Lần đo đầu, gpt-oss đạt 30/30 PASS, nên đã thêm template L4 và thêm model yếu.
+- **AI coding assistant:** có dùng Claude Code để dựng code và chạy thử (đã ghi trong README). `<ghi phần bạn tự làm hoặc kiểm tra>`
 
 ### Bằng chứng
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+- Code và dữ liệu: [`lab19_sql/`](lab19_sql/). Toàn bộ lượt chạy, kể cả câu trả lời thô, nằm ở `lab19_sql/data/runs.jsonl`.
+- Tính lại số liệu: `cd lab19_sql && python stats.py` (in lại 192 sinh / 105 PASS / 75 giữ / 87 loại).
+- Tính lại red-team: `cd lab19_sql && python redteam.py`.
+- Kiểm tra lời giải tham chiếu: `cd lab19_sql && python env.py`.
+- Mã commit: `<điền sau khi commit>`.

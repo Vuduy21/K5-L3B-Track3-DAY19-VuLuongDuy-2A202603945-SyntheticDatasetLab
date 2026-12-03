@@ -1,0 +1,90 @@
+{
+  "runs_file": "runs.jsonl",
+  "models": [
+    "allam-2-7b",
+    "openai/gpt-oss-20b"
+  ],
+  "n_tasks": 32,
+  "n_generated": 192,
+  "n_api_error": 0,
+  "n_graded": 192,
+  "n_pass": 105,
+  "n_fail": 87,
+  "pass_rate": 0.547,
+  "n_duplicate_pass_removed": 30,
+  "n_kept": 75,
+  "fail_reasons": {
+    "sql_error": 37,
+    "wrong_result": 26,
+    "no_sql": 17,
+    "not_select": 3,
+    "wrong_columns": 3,
+    "multi_statement": 1
+  },
+  "task_categories": {
+    "all_pass": 2,
+    "mixed": 30
+  },
+  "n_dpo_pairs": 30,
+  "pass_rate_by_level": {
+    "L1": "27/36",
+    "L2": "18/36",
+    "L3": "25/48",
+    "L4": "35/72"
+  },
+  "pass_rate_by_model": {
+    "allam-2-7b": {
+      "L1": "9/18",
+      "L2": "0/18",
+      "L3": "1/24",
+      "L4": "0/36",
+      "all": "10/96"
+    },
+    "openai/gpt-oss-20b": {
+      "L1": "18/18",
+      "L2": "18/18",
+      "L3": "24/24",
+      "L4": "35/36",
+      "all": "95/96"
+    }
+  },
+  "fail_reasons_by_model": {
+    "openai/gpt-oss-20b": {
+      "wrong_result": 1
+    },
+    "allam-2-7b": {
+      "sql_error": 37,
+      "wrong_result": 25,
+      "no_sql": 17,
+      "not_select": 3,
+      "wrong_columns": 3,
+      "multi_statement": 1
+    }
+  },
+  "pass_rate_by_template": {
+    "above_class_avg": "6/12",
+    "all_subjects_no_low": "6/12",
+    "avg_subject": "6/12",
+    "born_after_sorted": "7/12",
+    "compare_two_subjects": "6/12",
+    "count_hometown": "8/12",
+    "count_per_class": "6/12",
+    "credits_passed": "6/12",
+    "fail_per_subject": "7/12",
+    "list_class": "12/12",
+    "missing_grade": "6/12",
+    "pass_percent": "5/12",
+    "second_highest": "6/12",
+    "top_per_class": "6/12",
+    "top_subject_sorted": "6/12",
+    "weighted_gpa": "6/12"
+  }
+}
+
+Vài mẫu bị loại:
+- [wrong_result] t0029: SELECT round((SUM(CASE WHEN d.diem >= 5 THEN 1 ELSE 0 END) * 100.0) / COUNT(*), 1) AS percentage FROM sinh_vien sv LEFT JOIN diem d ON sv.id = d.sinh_vien_id LE
+- [sql_error] t0001: SELECT COUNT(*) AS so_luong_sinh_viec_quen_ha_phi FROM sinh_vien WHERE quan_gioi = 'Hải Phòng';
+- [not_select] t0003: DangKyTongHan ---------- 3.7
+- [no_sql] t0004: trang_bao = 0;  SELECT sinh_vien.ho_ten AS ho_ten, diem FROM sinh_vien JOIN diem
+- [multi_statement] t0010: SELECT sinh_vien.ho_ten FROM sinh_vien INNER JOIN diem ON sinh_vien.id = diem.sinh_vien_id INNER JOIN mon_hoc ON sinh_vien.id = diem.sinh_vien_id WHERE diem.die
+- [wrong_columns] t0013: SELECT sinh_vien.id, sinh_vien.ho_ten, sinh_vien.lop, sinh_vien.nam_sinh, COUNT(diem.mon_hoc_id) AS diem_python FROM sinh_vien LEFT JOIN diem ON sinh_vien.id = 

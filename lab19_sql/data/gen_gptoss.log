@@ -1,0 +1,73 @@
+t0010 L4 #0 PASS ok
+t0010 L4 #1 PASS ok
+t0010 L4 #2 PASS ok
+t0011 L4 #0 PASS ok
+t0011 L4 #1 PASS ok
+t0011 L4 #2 PASS ok
+t0012 L4 #0 PASS ok
+t0012 L4 #1 PASS ok
+t0012 L4 #2 PASS ok
+t0013 L4 #0 PASS ok
+t0013 L4 #1 PASS ok
+t0013 L4 #2 PASS ok
+t0014 L4 #0 PASS ok
+t0014 L4 #1 PASS ok
+t0014 L4 #2 PASS ok
+t0015 L4 #0 PASS ok
+t0015 L4 #1 PASS ok
+t0015 L4 #2 PASS ok
+  HTTP 429, đợi 1s rồi thử lại...
+t0016 L1 #0 PASS ok
+t0016 L1 #1 PASS ok
+t0016 L1 #2 PASS ok
+t0017 L1 #0 PASS ok
+t0017 L1 #1 PASS ok
+t0017 L1 #2 PASS ok
+t0018 L1 #0 PASS ok
+t0018 L1 #1 PASS ok
+t0018 L1 #2 PASS ok
+t0019 L2 #0 PASS ok
+t0019 L2 #1 PASS ok
+t0019 L2 #2 PASS ok
+t0020 L2 #0 PASS ok
+t0020 L2 #1 PASS ok
+t0020 L2 #2 PASS ok
+t0021 L2 #0 PASS ok
+t0021 L2 #1 PASS ok
+t0021 L2 #2 PASS ok
+t0022 L3 #0 PASS ok
+t0022 L3 #1 PASS ok
+t0022 L3 #2 PASS ok
+t0023 L3 #0 PASS ok
+t0023 L3 #1 PASS ok
+t0023 L3 #2 PASS ok
+t0024 L3 #0 PASS ok
+t0024 L3 #1 PASS ok
+t0024 L3 #2 PASS ok
+t0025 L3 #0 PASS ok
+t0025 L3 #1 PASS ok
+t0025 L3 #2 PASS ok
+t0026 L4 #0 PASS ok
+t0026 L4 #1 PASS ok
+t0026 L4 #2 PASS ok
+t0027 L4 #0 PASS ok
+t0027 L4 #1 PASS ok
+t0027 L4 #2 PASS ok
+t0028 L4 #0 PASS ok
+t0028 L4 #1 PASS ok
+t0028 L4 #2 PASS ok
+t0029 L4 #0 FAIL wrong_result
+  HTTP 429, đợi 4s rồi thử lại...
+t0029 L4 #1 PASS ok
+  HTTP 429, đợi 1s rồi thử lại...
+t0029 L4 #2 PASS ok
+t0030 L4 #0 PASS ok
+  HTTP 429, đợi 2s rồi thử lại...
+t0030 L4 #1 PASS ok
+t0030 L4 #2 PASS ok
+t0031 L4 #0 PASS ok
+t0031 L4 #1 PASS ok
+t0031 L4 #2 PASS ok
+
+Lượt mới: 66, PASS: 65. Ghi vào C:\Users\LENOVO\K5-L3B-Track3-DAY19-VuLuongDuy-SyntheticDatasetLab\lab19_sql\data\runs.jsonl
+Tiếp theo: python stats.py --runs C:\Users\LENOVO\K5-L3B-Track3-DAY19-VuLuongDuy-SyntheticDatasetLab\lab19_sql\data\runs.jsonl

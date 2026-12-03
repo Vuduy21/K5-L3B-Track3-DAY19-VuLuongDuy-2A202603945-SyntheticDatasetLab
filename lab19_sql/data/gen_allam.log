@@ -1,0 +1,177 @@
+t0000 L1 #0 PASS ok
+t0000 L1 #1 PASS ok
+t0000 L1 #2 PASS ok
+t0001 L1 #0 PASS ok
+t0001 L1 #1 FAIL sql_error
+t0001 L1 #2 FAIL wrong_result
+t0002 L1 #0 FAIL sql_error
+t0002 L1 #1 FAIL wrong_result
+t0002 L1 #2 PASS ok
+t0003 L2 #0 FAIL wrong_result
+t0003 L2 #1 FAIL not_select
+t0003 L2 #2 FAIL sql_error
+  HTTP 429, đợi 1s rồi thử lại...
+t0004 L2 #0 FAIL wrong_result
+t0004 L2 #1 FAIL sql_error
+t0004 L2 #2 FAIL no_sql
+t0005 L2 #0 FAIL sql_error
+t0005 L2 #1 FAIL no_sql
+  HTTP 429, đợi 8s rồi thử lại...
+  HTTP 429, đợi 13s rồi thử lại...
+t0005 L2 #2 FAIL sql_error
+t0006 L3 #0 FAIL no_sql
+  HTTP 429, đợi 6s rồi thử lại...
+t0006 L3 #1 FAIL no_sql
+t0006 L3 #2 FAIL sql_error
+t0007 L3 #0 FAIL sql_error
+t0007 L3 #1 FAIL no_sql
+t0007 L3 #2 FAIL wrong_result
+  HTTP 429, đợi 5s rồi thử lại...
+t0008 L3 #0 FAIL sql_error
+  HTTP 429, đợi 37s rồi thử lại...
+t0008 L3 #1 FAIL wrong_result
+  HTTP 429, đợi 1s rồi thử lại...
+t0008 L3 #2 FAIL wrong_result
+t0009 L3 #0 FAIL wrong_result
+t0009 L3 #1 FAIL no_sql
+t0009 L3 #2 FAIL wrong_result
+t0010 L4 #0 FAIL multi_statement
+t0010 L4 #1 FAIL wrong_result
+t0010 L4 #2 FAIL wrong_result
+  HTTP 429, đợi 13s rồi thử lại...
+t0011 L4 #0 FAIL sql_error
+  HTTP 429, đợi 18s rồi thử lại...
+  HTTP 429, đợi 14s rồi thử lại...
+t0011 L4 #1 FAIL wrong_result
+  HTTP 429, đợi 1s rồi thử lại...
+t0011 L4 #2 FAIL no_sql
+  HTTP 429, đợi 3s rồi thử lại...
+t0012 L4 #0 FAIL wrong_result
+  HTTP 429, đợi 18s rồi thử lại...
+t0012 L4 #1 FAIL sql_error
+t0012 L4 #2 FAIL no_sql
+  HTTP 429, đợi 4s rồi thử lại...
+  HTTP 429, đợi 10s rồi thử lại...
+t0013 L4 #0 FAIL no_sql
+t0013 L4 #1 FAIL wrong_columns
+  HTTP 429, đợi 8s rồi thử lại...
+t0013 L4 #2 FAIL sql_error
+  HTTP 429, đợi 1s rồi thử lại...
+  HTTP 429, đợi 6s rồi thử lại...
+t0014 L4 #0 FAIL no_sql
+t0014 L4 #1 FAIL no_sql
+  HTTP 429, đợi 2s rồi thử lại...
+t0014 L4 #2 FAIL sql_error
+  HTTP 429, đợi 14s rồi thử lại...
+t0015 L4 #0 FAIL sql_error
+  HTTP 429, đợi 10s rồi thử lại...
+t0015 L4 #1 FAIL sql_error
+t0015 L4 #2 FAIL sql_error
+t0016 L1 #0 PASS ok
+t0016 L1 #1 PASS ok
+t0016 L1 #2 PASS ok
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\K5-L3B-Track3-DAY19-VuLuongDuy-SyntheticDatasetLab\lab19_sql\generate.py", line 160, in <module>
+    main()
+  File "C:\Users\LENOVO\K5-L3B-Track3-DAY19-VuLuongDuy-SyntheticDatasetLab\lab19_sql\generate.py", line 132, in main
+    resp, usage = call_groq(model, obs["system"], obs["user"], args.temperature,
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\K5-L3B-Track3-DAY19-VuLuongDuy-SyntheticDatasetLab\lab19_sql\generate.py", line 56, in call_groq
+    with urllib.request.urlopen(req, timeout=60) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\urllib\request.py", line 1352, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1395, in getresponse
+    response.begin()
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 286, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\socket.py", line 706, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\ssl.py", line 1314, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Programs\Python\Python311\Lib\ssl.py", line 1166, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+t0017 L1 #0 FAIL sql_error
+t0017 L1 #1 FAIL sql_error
+t0017 L1 #2 PASS ok
+t0018 L1 #0 FAIL sql_error
+t0018 L1 #1 FAIL sql_error
+t0018 L1 #2 FAIL wrong_result
+t0019 L2 #0 FAIL wrong_result
+t0019 L2 #1 FAIL wrong_columns
+t0019 L2 #2 FAIL sql_error
+t0020 L2 #0 FAIL wrong_result
+t0020 L2 #1 FAIL sql_error
+t0020 L2 #2 FAIL sql_error
+t0021 L2 #0 FAIL no_sql
+t0021 L2 #1 FAIL sql_error
+t0021 L2 #2 FAIL no_sql
+t0022 L3 #0 FAIL wrong_result
+  HTTP 429, đợi 13s rồi thử lại...
+t0022 L3 #1 FAIL not_select
+t0022 L3 #2 FAIL wrong_columns
+t0023 L3 #0 FAIL sql_error
+t0023 L3 #1 FAIL sql_error
+  HTTP 429, đợi 9s rồi thử lại...
+t0023 L3 #2 PASS ok
+t0024 L3 #0 FAIL no_sql
+t0024 L3 #1 FAIL sql_error
+t0024 L3 #2 FAIL wrong_result
+t0025 L3 #0 FAIL wrong_result
+t0025 L3 #1 FAIL wrong_result
+t0025 L3 #2 FAIL no_sql
+t0026 L4 #0 FAIL wrong_result
+t0026 L4 #1 FAIL wrong_result
+  HTTP 429, đợi 1s rồi thử lại...
+  HTTP 429, đợi 15s rồi thử lại...
+t0026 L4 #2 FAIL wrong_result
+t0027 L4 #0 FAIL sql_error
+t0027 L4 #1 FAIL sql_error
+  HTTP 429, đợi 18s rồi thử lại...
+t0027 L4 #2 FAIL sql_error
+  HTTP 429, đợi 26s rồi thử lại...
+t0028 L4 #0 FAIL sql_error
+  HTTP 429, đợi 15s rồi thử lại...
+t0028 L4 #1 FAIL wrong_result
+t0028 L4 #2 FAIL no_sql
+  HTTP 429, đợi 5s rồi thử lại...
+t0029 L4 #0 FAIL sql_error
+t0029 L4 #1 FAIL sql_error
+t0029 L4 #2 FAIL wrong_result
+  HTTP 429, đợi 7s rồi thử lại...
+t0030 L4 #0 FAIL not_select
+t0030 L4 #1 FAIL sql_error
+t0030 L4 #2 FAIL sql_error
+  HTTP 429, đợi 31s rồi thử lại...
+t0031 L4 #0 FAIL no_sql
+  HTTP 429, đợi 1s rồi thử lại...
+  HTTP 429, đợi 7s rồi thử lại...
+t0031 L4 #1 FAIL sql_error
+t0031 L4 #2 FAIL sql_error
+
+Lượt mới: 45, PASS: 2. Ghi vào C:\Users\LENOVO\K5-L3B-Track3-DAY19-VuLuongDuy-SyntheticDatasetLab\lab19_sql\data\runs.jsonl
+Tiếp theo: python stats.py --runs C:\Users\LENOVO\K5-L3B-Track3-DAY19-VuLuongDuy-SyntheticDatasetLab\lab19_sql\data\runs.jsonl
