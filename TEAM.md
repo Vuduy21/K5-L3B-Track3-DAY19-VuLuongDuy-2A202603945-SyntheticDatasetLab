@@ -23,7 +23,7 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 | Vũ Lương Duy | `<MSSV>` | Environment, Verifier, Dataset và README |
+|   1 | Vũ Lương Duy | 2A202603945 | Environment, Verifier, Dataset và README |
 |   2 |           |      |     |
 |   3 |           |      |     |
 
