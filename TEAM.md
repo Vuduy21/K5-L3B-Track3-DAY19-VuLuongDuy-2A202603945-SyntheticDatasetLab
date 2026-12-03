@@ -64,4 +64,4 @@ Làm một mình nên phụ trách cả hai phần:
 - Tính lại số liệu: `cd lab19_sql && python stats.py` (in lại 192 sinh / 105 PASS / 75 giữ / 87 loại).
 - Tính lại red-team: `cd lab19_sql && python redteam.py`.
 - Kiểm tra lời giải tham chiếu: `cd lab19_sql && python env.py`.
-- Mã commit: `<điền sau khi commit>`.
+- Mã commit: `311cd7c` (code, dữ liệu, README).
