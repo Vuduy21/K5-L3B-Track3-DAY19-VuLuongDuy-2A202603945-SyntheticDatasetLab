@@ -6,7 +6,7 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): VuLuongDuy
+- Tên thành viên: Vũ Lương Duy - MSSV :2A202603945
 - Lớp: L3B
 - Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): thư mục [`lab19_sql/`](lab19_sql/) trong repo này, bắt đầu từ [`lab19_sql/README.md`](lab19_sql/README.md)
 - Task nhóm chọn: Text-to-SQL tiếng Việt trên SQLite (DB quản lý sinh viên), verifier so kết quả trên 3 DB
