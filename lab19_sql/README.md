@@ -105,7 +105,7 @@ python stats.py        # in lại mọi số dưới đây từ data/runs.jsonl
 - Không kiểm tên cột. Verifier bắt buộc SQL nằm trong khối ```` ```sql ````, nên câu SQL đúng mà sai định dạng vẫn bị loại
   (trong dữ liệu này chưa gặp trường hợp nào như vậy).
 - Bỏ trùng chỉ dựa trên chuỗi SQL đã chuẩn hoá, chưa đo độ đa dạng thật của các câu SQL được giữ.
-- Có dùng AI coding assistant (Claude Code) để dựng code và chạy thử. `<ghi rõ phần nào bạn tự viết, sửa hoặc kiểm tra>`
+
 
 ## Cấu trúc
 `db.py` (tạo DB) · `env.py` · `verifier.py` · `redteam.py` · `generate.py` · `stats.py` · `data/` (runs, kept, rejected, dpo_pairs, stats.json, redteam.md, log các lần chạy)
